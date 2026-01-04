@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Booking API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; }
+        button {
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .log {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success { color: #2ecc71; }
+        .error { color: #e74c3c; }
+        .info { color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Booking API</h1>
+        
+        <div>
+            <h3>API Base URL:</h3>
+            <p id="apiUrl" style="background: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace;"></p>
+        </div>
+        
+        <div>
+            <h3>Token Status:</h3>
+            <p id="tokenStatus" style="background: #ecf0f1; padding: 10px; border-radius: 5px;"></p>
+        </div>
+        
+        <div style="margin: 20px 0;">
+            <button class="btn-primary" onclick="testConnection()">1. Test Connection</button>
+            <button class="btn-success" onclick="testBookingAPI()">2. Test Booking API</button>
+            <button class="btn-danger" onclick="clearLog()">Clear Log</button>
+        </div>
+        
+        <div class="log" id="logOutput"></div>
+    </div>
+
+    <script>
+        // Auto-detect API URL
+        const API_BASE_URL = window.location.hostname.includes('ngrok') 
+            ? `${window.location.protocol}//${window.location.host}/api`
+            : 'http://localhost:3000/api';
+        
+        document.getElementById('apiUrl').textContent = API_BASE_URL;
+        
+        // Check token
+        const token = localStorage.getItem('authToken');
+        document.getElementById('tokenStatus').innerHTML = token 
+            ? '<span class="success">✅ Token found: ' + token.substring(0, 20) + '...</span>'
+            : '<span class="error">❌ No token found - Please login first!</span>';
+        
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('logOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
+            logDiv.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('logOutput').innerHTML = '';
+        }
+        
+        async function testConnection() {
+            log('🔄 Testing connection to: ' + API_BASE_URL);
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/bookings', {
+                    method: 'OPTIONS'
+                });
+                
+                log('✅ Connection successful!', 'success');
+                log('Response status: ' + response.status);
+                log('Response headers: ' + JSON.stringify([...response.headers]));
+            } catch (error) {
+                log('❌ Connection failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testBookingAPI() {
+            if (!token) {
+                log('❌ Cannot test - No token found!', 'error');
+                log('Please go to index.html and login first');
+                return;
+            }
+            
+            log('🚀 Testing booking API...');
+            
+            const testBookingData = {
+                name: 'Test User',
+                phone: '0123456789',
+                email: 'test@example.com',
+                hotelName: 'Khu Sinh Thái Nhà Tôi',
+                roomType: 'Phòng Đơn',
+                bookingType: 'Theo ngày',
+                checkInDate: '2025-11-01',
+                checkOutDate: '2025-11-01',
+                guests: 2,
+                adults: 2,
+                children: 0,
+                numRooms: 1,
+                services: '',
+                totalPrice: 0,
+                specialRequests: 'Test booking from test page'
+            };
+            
+            log('📤 Sending request...');
+            log('Data: ' + JSON.stringify(testBookingData, null, 2));
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/bookings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify(testBookingData)
+                });
+                
+                log('📥 Response received! Status: ' + response.status);
+                
+                const result = await response.json();
+                log('📥 Response data: ' + JSON.stringify(result, null, 2));
+                
+                if (response.ok) {
+                    log('✅ Booking created successfully!', 'success');
+                    log('Booking ID: ' + result.bookingId);
+                    log('Total Price: ' + result.totalPrice);
+                    log('Deposit Amount: ' + result.depositAmount);
+                } else {
+                    log('❌ Booking failed: ' + result.message, 'error');
+                }
+            } catch (error) {
+                log('❌ Error: ' + error.message, 'error');
+                log('Stack: ' + error.stack);
+            }
+        }
+        
+        // Auto test on load
+        log('🎯 Test page loaded');
+        log('Hostname: ' + window.location.hostname);
+        log('Protocol: ' + window.location.protocol);
+        log('API URL: ' + API_BASE_URL);
+    </script>
+</body>
+</html>

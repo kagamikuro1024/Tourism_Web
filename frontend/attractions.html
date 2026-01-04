@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu - Khu Sinh Thái Nhà Tôi - Hòa Bình</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/homepage-modern.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-transparent">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2>🏡 Nhà Tôi - Hòa Bình</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hotels.html" class="nav-link">Đặt phòng</a>
+                </li>
+                <li class="nav-item">
+                    <a href="attractions.html" class="nav-link active">Giới thiệu</a>
+                </li>
+                <li class="nav-item">
+                    <a href="restaurant.html" class="nav-link">Nhà hàng</a>
+                </li>
+                <li class="nav-item" id="auth-nav">
+                    <a href="#" class="nav-link" onclick="showAuthModal()">Login</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-fullscreen">
+        <div class="hero-background" style="background-image: url('assets/images/main.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content-centered">
+            <h1 class="hero-title">Khu Du Lịch Sinh Thái Nhà Tôi</h1>
+            <p class="hero-subtitle">Thiên đường nghỉ dưỡng giữa núi rừng Hòa Bình - Nơi hòa mình vào thiên nhiên</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('about')">Khám phá ngay</button>
+                <button class="btn btn-secondary" onclick="window.location.href='hotels.html'">Đặt phòng</button>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>⌄</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Về Khu Sinh Thái Nhà Tôi</h2>
+                <p>Điểm đến lý tưởng cho nghỉ dưỡng, teambuilding và du lịch sinh thái</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-item">
+                    <div class="about-icon">�️</div>
+                    <h3>Không gian xanh</h3>
+                    <p>Hòa mình vào thiên nhiên với không gian xanh mát, núi rừng hùng vĩ và không khí trong lành.</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">�</div>
+                    <h3>Phòng nghỉ hiện đại</h3>
+                    <p>Bungalow, nhà nghỉ gỗ và phòng khách sạn với đầy đủ tiện nghi, điều hòa, nước nóng lạnh.</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">🍽️</div>
+                    <h3>Nhà hàng phục vụ</h3>
+                    <p>Thực đơn đa dạng với các món ăn đặc sản vùng núi và ẩm thực Việt Nam truyền thống.</p>
+                </div>
+                <div class="about-item">
+                    <div class="about-icon">🎯</div>
+                    <h3>Hoạt động vui chơi</h3>
+                    <p>Teambuilding, cắm trại, BBQ, câu cá, tắm suối và nhiều hoạt động ngoài trời hấp dẫn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="highlights">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tiện Nghi & Dịch Vụ</h2>
+                <p>Đầy đủ tiện nghi hiện đại cho kỳ nghỉ hoàn hảo của bạn</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="card-image">
+                        <img src="assets/images/2.jpg" alt="Bungalow gỗ" style="width: 100%; height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3>🏡 Bungalow & Nhà Gỗ</h3>
+                        <p>Phòng nghỉ phong cách bungalow và nhà gỗ ấm cúng, hòa mình vào thiên nhiên với đầy đủ tiện nghi hiện đại.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="card-image">
+                        <img src="assets/images/3.jpg" alt="Khu vực BBQ" style="width: 100%; height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3>🔥 Khu BBQ & Dã ngoại</h3>
+                        <p>Không gian nướng BBQ rộng rãi, phục vụ tiệc ngoài trời, teambuilding và các sự kiện tập thể.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="card-image">
+                        <img src="assets/images/4.jpg" alt="Hồ câu cá" style="width: 100%; height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3>🎣 Hồ Câu Cá & Suối</h3>
+                        <p>Hồ câu cá sinh thái và suối tự nhiên trong lành, mang đến trải nghiệm thư giãn tuyệt vời.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="card-image">
+                        <img src="assets/images/5.jpg" alt="Nhà hàng" style="width: 100%; height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3>🍽️ Nhà Hàng Sinh Thái</h3>
+                        <p>Phục vụ các món ăn đặc sản vùng núi, ẩm thực Việt và thực đơn phong phú cho mọi khách hàng.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="card-image">
+                        <img src="assets/images/6.jpg" alt="Khu vui chơi" style="width: 100%; height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3>🎪 Khu Vui Chơi Trẻ Em</h3>
+                        <p>Sân chơi an toàn cho trẻ em với nhiều trò chơi ngoài trời và hoạt động giải trí thú vị.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="card-image">
+                        <img src="assets/images/7.jpg" alt="Không gian xanh" style="width: 100%; height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <h3>🌳 Vườn Sinh Thái</h3>
+                        <p>Không gian xanh mát với vườn cây ăn trái, rau sạch và các loại thảo mộc tự nhiên.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="highlights" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-header">
+                <h2>🖼️ Hình Ảnh Khu Sinh Thái</h2>
+                <p>Khám phá vẻ đẹp của Nhà Tôi - Hòa Bình qua ảnh</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <img src="assets/images/8.jpg" alt="Khu sinh thái 1" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="assets/images/9.jpg" alt="Khu sinh thái 2" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="assets/images/10.jpg" alt="Khu sinh thái 3" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="assets/images/11.jpg" alt="Khu sinh thái 4" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="assets/images/12.jpg" alt="Khu sinh thái 5" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="assets/images/13.jpg" alt="Khu sinh thái 6" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Sẵn sàng trải nghiệm thiên nhiên?</h2>
+                <p>Đặt phòng tại Khu Sinh Thái Nhà Tôi - Hòa Bình và bắt đầu hành trình nghỉ dưỡng tuyệt vời</p>
+                <button class="btn btn-primary" onclick="window.location.href='hotels.html'">Đặt phòng ngay</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🏡 Nhà Tôi - Hòa Bình</h3>
+                    <p>Khu Du Lịch Sinh Thái - Nghỉ dưỡng và Teambuilding giữa núi rừng Hòa Bình.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="hotels.html">Đặt phòng</a></li>
+                        <li><a href="attractions.html">Điểm đến</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Thông tin liên hệ</h4>
+                    <p>📧 nhatoihoabinh@gmail.com</p>
+                    <p>📞 +84 987 654 321</p>
+                    <p>📍 Xóm Ngành, xã Liên Sơn, huyện Lương Sơn, tỉnh Hòa Bình</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Du lịch Hòa Bình. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Đăng nhập</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mật khẩu:</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                </form>
+                <p class="auth-switch">
+                    Chưa có tài khoản? 
+                    <a href="#" onclick="showRegisterForm()">Đăng ký tại đây</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h2>Đăng ký</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerUsername">Tên người dùng:</label>
+                        <input type="text" id="registerUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email:</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Mật khẩu:</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Đăng ký</button>
+                </form>
+                <p class="auth-switch">
+                    Đã có tài khoản? 
+                    <a href="#" onclick="showLoginForm()">Đăng nhập tại đây</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div id="dashboardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDashboardModal()">&times;</span>
+            <div id="userDashboard">
+                <h2>Xin chào, <span id="username"></span>!</h2>
+                <div class="dashboard-section">
+                    <h3>Đặt phòng của bạn</h3>
+                    <div id="userBookings">
+                        <!-- Bookings will be loaded here -->
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="logout()">Đăng xuất</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/placeholder.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

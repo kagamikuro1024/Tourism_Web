@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Ngrok Connection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🔍 Test Ngrok Connection</h1>
+        <p>Trang này giúp test xem API có hoạt động qua ngrok không</p>
+        
+        <h3>Step 1: Test API Connection</h3>
+        <button onclick="testConnection()">Test Connection</button>
+        <div id="connectionResult"></div>
+
+        <h3>Step 2: Login</h3>
+        <input type="email" id="loginEmail" placeholder="Email" value="test@test.com">
+        <input type="password" id="loginPassword" placeholder="Password" value="123456">
+        <button onclick="testLogin()">Test Login</button>
+        <div id="loginResult"></div>
+
+        <h3>Step 3: Test Booking (Sau khi login)</h3>
+        <button onclick="testBooking()">Test Create Booking</button>
+        <div id="bookingResult"></div>
+    </div>
+
+    <script>
+        // Auto-detect API URL
+        const API_BASE_URL = window.location.hostname.includes('ngrok') 
+            ? `${window.location.protocol}//${window.location.host}`
+            : 'http://localhost:3000';
+
+        console.log('🔧 API_BASE_URL:', API_BASE_URL);
+
+        function showResult(elementId, message, type = 'info') {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        async function testConnection() {
+            showResult('connectionResult', '⏳ Testing connection...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/test`, {
+                    method: 'GET'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('connectionResult', 
+                        `✅ Connection successful!\n\nAPI URL: ${API_BASE_URL}\nResponse: ${JSON.stringify(data, null, 2)}`, 
+                        'success');
+                } else {
+                    showResult('connectionResult', 
+                        `⚠️ Connection OK but endpoint not found\n\nStatus: ${response.status}\nAPI URL: ${API_BASE_URL}`, 
+                        'info');
+                }
+            } catch (error) {
+                showResult('connectionResult', 
+                    `❌ Connection failed!\n\nError: ${error.message}\nAPI URL: ${API_BASE_URL}\n\nKiểm tra:\n1. Server có đang chạy?\n2. Ngrok có đang chạy?\n3. CORS có được config?`, 
+                    'error');
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            showResult('loginResult', '⏳ Logging in...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    showResult('loginResult', 
+                        `✅ Login successful!\n\nToken: ${data.token.substring(0, 50)}...\nUser: ${JSON.stringify(data.user, null, 2)}`, 
+                        'success');
+                } else {
+                    showResult('loginResult', 
+                        `❌ Login failed!\n\nStatus: ${response.status}\nMessage: ${data.message}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('loginResult', 
+                    `❌ Login error!\n\nError: ${error.message}`, 
+                    'error');
+            }
+        }
+
+        async function testBooking() {
+            const token = localStorage.getItem('authToken');
+            
+            if (!token) {
+                showResult('bookingResult', '❌ Please login first!', 'error');
+                return;
+            }
+            
+            showResult('bookingResult', '⏳ Creating test booking...', 'info');
+            
+            const testBooking = {
+                name: "Test User",
+                phone: "0912345678",
+                email: "test@test.com",
+                hotelName: "Khu Sinh Thái Nhà Tôi",
+                roomType: "Phòng Đơn",
+                bookingType: "Theo ngày",
+                checkInDate: "2025-11-01",
+                checkOutDate: "2025-11-01",
+                guests: 2,
+                adults: 2,
+                children: 0,
+                services: "",
+                totalPrice: 0,
+                specialRequests: "Test booking from ngrok test page"
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/bookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(testBooking)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('bookingResult', 
+                        `✅ Booking created successfully!\n\n${JSON.stringify(data, null, 2)}`, 
+                        'success');
+                } else {
+                    showResult('bookingResult', 
+                        `❌ Booking failed!\n\nStatus: ${response.status}\nMessage: ${data.message}\n\nRequest sent:\n${JSON.stringify(testBooking, null, 2)}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('bookingResult', 
+                    `❌ Booking error!\n\nError: ${error.message}`, 
+                    'error');
+            }
+        }
+
+        // Auto-run connection test on load
+        window.addEventListener('DOMContentLoaded', () => {
+            testConnection();
+        });
+    </script>
+</body>
+</html>
